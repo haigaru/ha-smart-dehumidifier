@@ -20,9 +20,16 @@ Turn an ordinary dehumidifier into a smart one in Home Assistant, using a smart 
 Screenshots show the Vietnamese interface. English is also available.
 
 <table>
-<tr><th>Device page</th><th>Setup screen</th></tr>
+<tr><th>Dehumidifier card</th><th>Device page</th></tr>
 <tr>
+<td valign="top"><img src="https://raw.githubusercontent.com/haigaru/ha-smart-dehumidifier/main/images/card.png" alt="Dehumidifier card" width="280"></td>
 <td valign="top"><img src="https://raw.githubusercontent.com/haigaru/ha-smart-dehumidifier/main/images/device.png" alt="Device page" width="520"></td>
+</tr>
+</table>
+
+<table>
+<tr><th>Setup screen</th></tr>
+<tr>
 <td valign="top"><img src="https://raw.githubusercontent.com/haigaru/ha-smart-dehumidifier/main/images/setup.png" alt="Setup screen" width="280"></td>
 </tr>
 </table>
