@@ -15,6 +15,16 @@ Biến máy hút ẩm thường thành thiết bị thông minh trong Home Assis
 - Có thời gian nghỉ tối thiểu giữa hai lần tự bật/tắt để bảo vệ máy nén
 - Tự gửi lại lệnh nếu ổ cắm không nhận; tắt máy nếu cảm biến độ ẩm im lặng quá lâu
 
+## Hình ảnh
+
+<table>
+<tr><th>Trang thiết bị</th><th>Trang cài đặt</th></tr>
+<tr>
+<td valign="top"><img src="https://raw.githubusercontent.com/haigaru/ha-smart-dehumidifier/main/images/device.png" alt="Trang thiết bị" width="520"></td>
+<td valign="top"><img src="https://raw.githubusercontent.com/haigaru/ha-smart-dehumidifier/main/images/setup.png" alt="Trang cài đặt" width="280"></td>
+</tr>
+</table>
+
 ## Yêu cầu
 
 - Home Assistant 2026.10 trở lên
