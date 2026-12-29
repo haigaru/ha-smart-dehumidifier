@@ -1,0 +1,14 @@
+{
+  "domain": "smart_dehumidifier",
+  "name": "Smart Dehumidifier",
+  "categories": ["climate.air_purifiers_humidifiers"],
+  "codeowners": ["@haigaru"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/haigaru/ha-smart-dehumidifier",
+  "integration_type": "device",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/haigaru/ha-smart-dehumidifier/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

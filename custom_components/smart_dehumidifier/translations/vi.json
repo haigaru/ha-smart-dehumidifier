@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Thêm máy hút ẩm",
+        "description": "Đặt máy ở chế độ hút liên tục để khi có điện là máy chạy ngay.",
+        "data": {
+          "name": "Tên máy",
+          "switch": "Ổ cắm",
+          "humidity_sensor": "Cảm biến độ ẩm của phòng",
+          "temperature_sensor": "Cảm biến nhiệt độ của phòng",
+          "power_sensor": "Cảm biến công suất của ổ cắm",
+          "on_level": "Bật khi độ ẩm từ",
+          "off_level": "Tắt khi độ ẩm xuống đến",
+          "full_watts": "Báo nước đầy khi công suất dưới"
+        },
+        "data_description": {
+          "temperature_sensor": "Không bắt buộc. Chỉ để hiển thị.",
+          "power_sensor": "Bỏ trống thì không báo được két nước đầy.",
+          "full_watts": "Chọn số nằm giữa công suất lúc két đầy và lúc máy chỉ chạy quạt."
+        },
+        "sections": {
+          "advanced": {
+            "name": "Nâng cao",
+            "data": {
+              "full_delay": "Công suất thấp trong bao lâu thì báo",
+              "min_cycle": "Thời gian tối thiểu giữa hai lần tự bật/tắt",
+              "sensor_timeout": "Tắt máy nếu cảm biến độ ẩm im lặng quá"
+            },
+            "data_description": {
+              "full_delay": "Tránh báo nhầm lúc máy mới khởi động.",
+              "min_cycle": "Bảo vệ máy nén.",
+              "sensor_timeout": "Nên dài hơn nhiều so với chu kỳ cập nhật của cảm biến."
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "levels": "Mức bật phải cao hơn mức tắt ít nhất 2%."
+    },
+    "abort": {
+      "already_configured": "Ổ cắm này đã được dùng cho một máy hút ẩm khác."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Cài đặt máy hút ẩm",
+        "description": "Đặt máy ở chế độ hút liên tục để khi có điện là máy chạy ngay.",
+        "data": {
+          "switch": "Ổ cắm",
+          "humidity_sensor": "Cảm biến độ ẩm của phòng",
+          "temperature_sensor": "Cảm biến nhiệt độ của phòng",
+          "power_sensor": "Cảm biến công suất của ổ cắm",
+          "on_level": "Bật khi độ ẩm từ",
+          "off_level": "Tắt khi độ ẩm xuống đến",
+          "full_watts": "Báo nước đầy khi công suất dưới"
+        },
+        "data_description": {
+          "temperature_sensor": "Không bắt buộc. Chỉ để hiển thị.",
+          "power_sensor": "Bỏ trống thì không báo được két nước đầy.",
+          "full_watts": "Chọn số nằm giữa công suất lúc két đầy và lúc máy chỉ chạy quạt."
+        },
+        "sections": {
+          "advanced": {
+            "name": "Nâng cao",
+            "data": {
+              "full_delay": "Công suất thấp trong bao lâu thì báo",
+              "min_cycle": "Thời gian tối thiểu giữa hai lần tự bật/tắt",
+              "sensor_timeout": "Tắt máy nếu cảm biến độ ẩm im lặng quá"
+            },
+            "data_description": {
+              "full_delay": "Tránh báo nhầm lúc máy mới khởi động.",
+              "min_cycle": "Bảo vệ máy nén.",
+              "sensor_timeout": "Nên dài hơn nhiều so với chu kỳ cập nhật của cảm biến."
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "levels": "Mức bật phải cao hơn mức tắt ít nhất 2%."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "tank_full": {
+        "name": "Két nước đầy"
+      }
+    },
+    "number": {
+      "on_level": {
+        "name": "Mức bật"
+      },
+      "off_level": {
+        "name": "Mức tắt"
+      },
+      "full_watts": {
+        "name": "Ngưỡng báo nước đầy"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Tình trạng",
+        "state": {
+          "off": "Tắt",
+          "idle": "Đang chờ, đủ khô",
+          "running": "Đang hút ẩm",
+          "tank_full": "Két nước đầy hoặc chưa lắp",
+          "sensor_lost": "Mất cảm biến độ ẩm",
+          "plug_offline": "Ổ cắm mất kết nối"
+        }
+      }
+    }
+  }
+}

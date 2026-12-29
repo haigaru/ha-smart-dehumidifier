@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a dehumidifier",
+        "description": "Set the machine to continuous mode so it runs as soon as it gets power.",
+        "data": {
+          "name": "Name",
+          "switch": "Smart plug",
+          "humidity_sensor": "Room humidity sensor",
+          "temperature_sensor": "Room temperature sensor",
+          "power_sensor": "Plug power sensor",
+          "on_level": "Turn on at humidity",
+          "off_level": "Turn off at humidity",
+          "full_watts": "Report a full tank below"
+        },
+        "data_description": {
+          "temperature_sensor": "Optional. Display only.",
+          "power_sensor": "Without it, a full tank cannot be detected.",
+          "full_watts": "Pick a value between the power with a full tank and the power with only the fan running."
+        },
+        "sections": {
+          "advanced": {
+            "name": "Advanced",
+            "data": {
+              "full_delay": "Low power must last",
+              "min_cycle": "Minimum time between automatic switches",
+              "sensor_timeout": "Stop if the humidity sensor is silent for"
+            },
+            "data_description": {
+              "full_delay": "Avoids false alerts while the machine starts.",
+              "min_cycle": "Protects the compressor.",
+              "sensor_timeout": "Should be much longer than the sensor's update interval."
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "levels": "The turn-on level must be at least 2% above the turn-off level."
+    },
+    "abort": {
+      "already_configured": "This plug is already used by another dehumidifier."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Dehumidifier settings",
+        "description": "Set the machine to continuous mode so it runs as soon as it gets power.",
+        "data": {
+          "switch": "Smart plug",
+          "humidity_sensor": "Room humidity sensor",
+          "temperature_sensor": "Room temperature sensor",
+          "power_sensor": "Plug power sensor",
+          "on_level": "Turn on at humidity",
+          "off_level": "Turn off at humidity",
+          "full_watts": "Report a full tank below"
+        },
+        "data_description": {
+          "temperature_sensor": "Optional. Display only.",
+          "power_sensor": "Without it, a full tank cannot be detected.",
+          "full_watts": "Pick a value between the power with a full tank and the power with only the fan running."
+        },
+        "sections": {
+          "advanced": {
+            "name": "Advanced",
+            "data": {
+              "full_delay": "Low power must last",
+              "min_cycle": "Minimum time between automatic switches",
+              "sensor_timeout": "Stop if the humidity sensor is silent for"
+            },
+            "data_description": {
+              "full_delay": "Avoids false alerts while the machine starts.",
+              "min_cycle": "Protects the compressor.",
+              "sensor_timeout": "Should be much longer than the sensor's update interval."
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "levels": "The turn-on level must be at least 2% above the turn-off level."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "tank_full": {
+        "name": "Tank full"
+      }
+    },
+    "number": {
+      "on_level": {
+        "name": "Turn-on level"
+      },
+      "off_level": {
+        "name": "Turn-off level"
+      },
+      "full_watts": {
+        "name": "Tank full threshold"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "off": "Off",
+          "idle": "Idle, dry enough",
+          "running": "Drying",
+          "tank_full": "Tank full or missing",
+          "sensor_lost": "Humidity sensor lost",
+          "plug_offline": "Plug offline"
+        }
+      }
+    }
+  }
+}
