@@ -235,11 +235,11 @@ async def test_kilowatts_and_no_power(hass, rig):
     hass.states.async_set("sensor.w", "0.15", {"unit_of_measurement": "kW"})
     assert entry.runtime_data.power == pytest.approx(150)
     reg = er.async_get(hass)
-    assert len(er.async_entries_for_config_entry(reg, entry.entry_id)) == 6
+    assert len(er.async_entries_for_config_entry(reg, entry.entry_id)) == 7
     options = {k: v for k, v in entry.options.items() if k != "power_sensor"}
     hass.config_entries.async_update_entry(entry, options=options)
     assert await hass.config_entries.async_reload(entry.entry_id)
-    assert len(er.async_entries_for_config_entry(reg, entry.entry_id)) == 4
+    assert len(er.async_entries_for_config_entry(reg, entry.entry_id)) == 5
 
 
 async def test_flow(hass, rig):
@@ -264,3 +264,35 @@ async def test_flow(hass, rig):
     r = await init(DOMAIN, context={"source": "user"})
     r = await go(r["flow_id"], {"name": "x", **form, **adv})
     assert r["reason"] == "already_configured"
+
+
+async def test_offset(hass, rig):
+    entry = await setup(hass)
+    offset = "number.may_hut_am_humidity_offset"
+    await rig.call("set_value", "number", offset, value=-3)
+    attrs = hass.states.get(E).attributes
+    assert attrs["current_humidity"] == 67 and attrs["sensor_humidity"] == 70
+    await rig.call("turn_on")
+    await rig.later(minutes=6)
+    assert rig.plug == "on"
+    await rig.set(h=68)  # 68 - 3 = 65
+    assert rig.plug == "off"
+    await rig.later(minutes=6)
+    await rig.set(h=77)
+    assert rig.plug == "off"
+    await rig.set(h=78)
+    assert rig.plug == "on"
+    await rig.set(h=99)
+    await rig.call("set_value", "number", offset, value=5)
+    assert hass.states.get(E).attributes["current_humidity"] == 100
+    assert entry.options["humidity_offset"] == 5
+
+
+async def test_upgrade_from_1_0(hass, rig):
+    old = {k: v for k, v in OPT.items() if k != "humidity_offset"} | {"full_watts": 10}
+    entry = MockConfigEntry(domain=DOMAIN, title="Máy hút ẩm", options=old)
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert entry.options["humidity_offset"] == 0 and entry.options["full_watts"] == 10
+    assert hass.states.get(E).attributes["current_humidity"] == 70

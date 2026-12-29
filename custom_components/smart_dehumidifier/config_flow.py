@@ -22,6 +22,7 @@ from .const import (
     CONF_HUMIDITY,
     CONF_MIN_CYCLE,
     CONF_OFF_LEVEL,
+    CONF_OFFSET,
     CONF_ON_LEVEL,
     CONF_POWER,
     CONF_SENSOR_TIMEOUT,
@@ -30,6 +31,7 @@ from .const import (
     DEFAULTS,
     DOMAIN,
     MAX_LEVEL,
+    MAX_OFFSET,
     MIN_GAP,
     MIN_LEVEL,
 )
@@ -72,6 +74,9 @@ def _schema(current: dict[str, Any], with_name: bool) -> vol.Schema:
     fields |= {
         field(vol.Required, CONF_SWITCH): _entity("switch"),
         field(vol.Required, CONF_HUMIDITY): _entity("sensor", "humidity"),
+        field(vol.Required, CONF_OFFSET): _number(
+            -MAX_OFFSET, MAX_OFFSET, 0.5, "%"
+        ),
         field(vol.Optional, CONF_TEMPERATURE): _entity("sensor", "temperature"),
         field(vol.Optional, CONF_POWER): _entity("sensor", "power"),
         field(vol.Required, CONF_ON_LEVEL): _number(

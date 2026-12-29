@@ -8,9 +8,11 @@ from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfPower
 from .const import (
     CONF_FULL_WATTS,
     CONF_OFF_LEVEL,
+    CONF_OFFSET,
     CONF_ON_LEVEL,
     CONF_POWER,
     MAX_LEVEL,
+    MAX_OFFSET,
     MIN_GAP,
     MIN_LEVEL,
 )
@@ -22,6 +24,7 @@ async def async_setup_entry(hass, entry, async_add_entities) -> None:
     entities = [
         Setting(controller, CONF_ON_LEVEL, MIN_LEVEL + MIN_GAP, MAX_LEVEL, 1, PERCENTAGE),
         Setting(controller, CONF_OFF_LEVEL, MIN_LEVEL, MAX_LEVEL - MIN_GAP, 1, PERCENTAGE),
+        Setting(controller, CONF_OFFSET, -MAX_OFFSET, MAX_OFFSET, 0.5, PERCENTAGE),
     ]
     if entry.options.get(CONF_POWER):
         entities.append(

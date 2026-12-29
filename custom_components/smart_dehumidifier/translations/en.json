@@ -12,12 +12,14 @@
           "power_sensor": "Plug power sensor",
           "on_level": "Turn on at humidity",
           "off_level": "Turn off at humidity",
-          "full_watts": "Report a full tank below"
+          "full_watts": "Report a full tank below",
+          "humidity_offset": "Humidity offset"
         },
         "data_description": {
           "temperature_sensor": "Optional. Display only.",
           "power_sensor": "Without it, a full tank cannot be detected.",
-          "full_watts": "Pick a value between the power with a full tank and the power with only the fan running."
+          "full_watts": "Pick a value between the power with a full tank and the power with only the fan running.",
+          "humidity_offset": "The machine's reading minus the sensor's. If the machine shows 70 and the sensor 73, enter -3. Leave 0 for no correction."
         },
         "sections": {
           "advanced": {
@@ -55,12 +57,14 @@
           "power_sensor": "Plug power sensor",
           "on_level": "Turn on at humidity",
           "off_level": "Turn off at humidity",
-          "full_watts": "Report a full tank below"
+          "full_watts": "Report a full tank below",
+          "humidity_offset": "Humidity offset"
         },
         "data_description": {
           "temperature_sensor": "Optional. Display only.",
           "power_sensor": "Without it, a full tank cannot be detected.",
-          "full_watts": "Pick a value between the power with a full tank and the power with only the fan running."
+          "full_watts": "Pick a value between the power with a full tank and the power with only the fan running.",
+          "humidity_offset": "The machine's reading minus the sensor's. If the machine shows 70 and the sensor 73, enter -3. Leave 0 for no correction."
         },
         "sections": {
           "advanced": {
@@ -98,6 +102,9 @@
       },
       "full_watts": {
         "name": "Tank full threshold"
+      },
+      "humidity_offset": {
+        "name": "Humidity offset"
       }
     },
     "sensor": {

@@ -9,6 +9,7 @@ Turn an ordinary dehumidifier into a smart one in Home Assistant, using a smart 
 ## Features
 
 - Separate **turn-on** and **turn-off** humidity levels, adjustable from the dashboard
+- **Humidity offset** for when the machine and the room sensor disagree
 - Reports a **full or missing water tank** when power drops below your threshold, even if the tank was already full when the machine started
 - Clears the alert and resumes by itself once the tank is emptied
 - Follows the plug's physical button instead of fighting it
@@ -59,6 +60,10 @@ Note the power in each state and pick a value between the first two rows. Readin
 
 → Use **5 W**.
 
+## Humidity offset
+
+The offset is the machine's reading minus the room sensor's. If the machine shows 70% and the sensor 73%, enter **-3**. The turn-on level, the turn-off level and the humidity on the card all use the corrected value.
+
 ## Entities
 
 | Entity | Meaning |
@@ -66,7 +71,7 @@ Note the power in each state and pick a value between the first two rows. Readin
 | Dehumidifier | On allows automatic running, off stops it completely. The humidity on the card is the **turn-off level**. |
 | Tank full | On when the tank is full or missing |
 | Status | Off, idle, drying, tank full, sensor lost, plug offline |
-| Turn-on level, Turn-off level, Tank full threshold | Adjustable settings |
+| Turn-on level, Turn-off level, Humidity offset, Tank full threshold | Adjustable settings |
 
 Turning it on by hand starts the machine right away if humidity is above the turn-off level. With a full tank the plug stays on, so that emptying it can be detected.
 

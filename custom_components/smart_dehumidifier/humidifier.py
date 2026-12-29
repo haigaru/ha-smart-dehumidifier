@@ -60,6 +60,7 @@ class Dehumidifier(ControllerEntity, HumidifierEntity, RestoreEntity):
     def extra_state_attributes(self) -> dict[str, Any]:
         return {
             "turn_on_humidity": self.controller.entry.options[CONF_ON_LEVEL],
+            "sensor_humidity": self.controller.sensor_humidity,
             "current_temperature": self.controller.temperature,
             "tank_full": self.controller.tank_full,
         }

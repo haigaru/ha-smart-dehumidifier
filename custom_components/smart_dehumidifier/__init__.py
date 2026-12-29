@@ -7,7 +7,7 @@ from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
-from .const import CONF_FULL_WATTS, CONF_POWER
+from .const import CONF_FULL_WATTS, CONF_POWER, DEFAULTS
 from .controller import DehumidifierController
 
 type DehumidifierConfigEntry = ConfigEntry[DehumidifierController]
@@ -21,6 +21,11 @@ PLATFORMS = [
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: DehumidifierConfigEntry) -> bool:
+    if missing := DEFAULTS.keys() - entry.options.keys():  # nâng cấp từ bản cũ
+        hass.config_entries.async_update_entry(
+            entry,
+            options={**{key: DEFAULTS[key] for key in missing}, **entry.options},
+        )
     entry.runtime_data = controller = DehumidifierController(hass, entry)
     if not entry.options.get(CONF_POWER):
         # Vừa bỏ cảm biến công suất: xóa các entity chỉ có nghĩa khi đo được điện.

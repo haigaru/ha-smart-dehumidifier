@@ -9,6 +9,7 @@ Biến máy hút ẩm thường thành thiết bị thông minh trong Home Assis
 ## Tính năng
 
 - Đặt riêng độ ẩm **bật** và độ ẩm **tắt**, chỉnh được ngay trên dashboard
+- **Bù độ lệch** khi máy và cảm biến phòng đo khác nhau
 - Báo **két nước đầy hoặc chưa lắp** khi công suất xuống dưới ngưỡng bạn đặt, kể cả khi két đã đầy sẵn từ lúc bật máy
 - Tự xóa cảnh báo và hút tiếp sau khi bạn đổ nước
 - Bấm nút trên ổ cắm thì Home Assistant làm theo, không bật/tắt ngược lại
@@ -57,6 +58,10 @@ Ghi lại công suất ở ba trạng thái rồi chọn một số nằm giữa
 
 → Đặt **5 W**.
 
+## Bù độ lệch độ ẩm
+
+Độ lệch = số trên máy trừ số của cảm biến phòng. Ví dụ máy hiện 70%, cảm biến báo 73% thì điền **-3**. Mức bật, mức tắt và độ ẩm trên thẻ đều tính theo số đã bù.
+
 ## Các entity
 
 | Entity | Ý nghĩa |
@@ -64,7 +69,7 @@ Ghi lại công suất ở ba trạng thái rồi chọn một số nằm giữa
 | Máy hút ẩm | Bật là cho phép tự chạy, tắt là dừng hẳn. Độ ẩm đặt trên thẻ là **mức tắt**. |
 | Két nước đầy | Bật khi két đầy hoặc chưa lắp |
 | Tình trạng | Tắt, đang chờ, đang hút, két đầy, mất cảm biến, ổ cắm mất kết nối |
-| Mức bật, Mức tắt, Ngưỡng báo nước đầy | Chỉnh trực tiếp |
+| Mức bật, Mức tắt, Độ lệch độ ẩm, Ngưỡng báo nước đầy | Chỉnh trực tiếp |
 
 Bấm bật bằng tay thì máy chạy luôn nếu độ ẩm còn trên mức tắt, không đợi tới mức bật. Khi két đầy, ổ cắm vẫn bật để nhận ra lúc bạn đổ nước.
 

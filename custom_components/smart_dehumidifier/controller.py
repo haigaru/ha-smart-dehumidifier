@@ -30,6 +30,7 @@ from .const import (
     CONF_HUMIDITY,
     CONF_MIN_CYCLE,
     CONF_OFF_LEVEL,
+    CONF_OFFSET,
     CONF_ON_LEVEL,
     CONF_POWER,
     CONF_SENSOR_TIMEOUT,
@@ -56,7 +57,7 @@ class DehumidifierController:
         self.is_on = False
         self.desired: bool | None = None  # None: chưa biết trạng thái ổ cắm
         self.tank_full: bool | None = None
-        self.humidity: float | None = None
+        self.sensor_humidity: float | None = None
         self._humidity_seen = dt_util.utcnow()
         self._switched_at: datetime | None = None
         self._command_at: datetime | None = None
@@ -87,6 +88,14 @@ class DehumidifierController:
         if state is None or state.state not in (STATE_ON, STATE_OFF):
             return None
         return state.state == STATE_ON
+
+    @property
+    def humidity(self) -> float | None:
+        """Độ ẩm sau khi bù độ lệch, dùng để hiển thị và quyết định."""
+        if self.sensor_humidity is None:
+            return None
+        value = self.sensor_humidity + self.entry.options[CONF_OFFSET]
+        return round(min(100, max(0, value)), 2)
 
     @property
     def temperature(self) -> float | None:
@@ -236,7 +245,7 @@ class DehumidifierController:
         # Mất kết nối ngắn thì vẫn dùng số cuối, đến khi quá sensor_timeout.
         entity_id = self.entry.options[CONF_HUMIDITY]
         if (value := self.number(entity_id)) is not None:
-            self.humidity = value
+            self.sensor_humidity = value
             self._humidity_seen = self.hass.states.get(entity_id).last_reported
 
     @callback

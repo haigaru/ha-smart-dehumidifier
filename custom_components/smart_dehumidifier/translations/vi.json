@@ -12,12 +12,14 @@
           "power_sensor": "Cảm biến công suất của ổ cắm",
           "on_level": "Bật khi độ ẩm từ",
           "off_level": "Tắt khi độ ẩm xuống đến",
-          "full_watts": "Báo nước đầy khi công suất dưới"
+          "full_watts": "Báo nước đầy khi công suất dưới",
+          "humidity_offset": "Độ lệch độ ẩm"
         },
         "data_description": {
           "temperature_sensor": "Không bắt buộc. Chỉ để hiển thị.",
           "power_sensor": "Bỏ trống thì không báo được két nước đầy.",
-          "full_watts": "Chọn số nằm giữa công suất lúc két đầy và lúc máy chỉ chạy quạt."
+          "full_watts": "Chọn số nằm giữa công suất lúc két đầy và lúc máy chỉ chạy quạt.",
+          "humidity_offset": "Số trên máy trừ số của cảm biến. Ví dụ máy hiện 70, cảm biến báo 73 thì điền -3. Để 0 nếu không cần bù."
         },
         "sections": {
           "advanced": {
@@ -55,12 +57,14 @@
           "power_sensor": "Cảm biến công suất của ổ cắm",
           "on_level": "Bật khi độ ẩm từ",
           "off_level": "Tắt khi độ ẩm xuống đến",
-          "full_watts": "Báo nước đầy khi công suất dưới"
+          "full_watts": "Báo nước đầy khi công suất dưới",
+          "humidity_offset": "Độ lệch độ ẩm"
         },
         "data_description": {
           "temperature_sensor": "Không bắt buộc. Chỉ để hiển thị.",
           "power_sensor": "Bỏ trống thì không báo được két nước đầy.",
-          "full_watts": "Chọn số nằm giữa công suất lúc két đầy và lúc máy chỉ chạy quạt."
+          "full_watts": "Chọn số nằm giữa công suất lúc két đầy và lúc máy chỉ chạy quạt.",
+          "humidity_offset": "Số trên máy trừ số của cảm biến. Ví dụ máy hiện 70, cảm biến báo 73 thì điền -3. Để 0 nếu không cần bù."
         },
         "sections": {
           "advanced": {
@@ -98,6 +102,9 @@
       },
       "full_watts": {
         "name": "Ngưỡng báo nước đầy"
+      },
+      "humidity_offset": {
+        "name": "Độ lệch độ ẩm"
       }
     },
     "sensor": {
